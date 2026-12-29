@@ -2,7 +2,7 @@
 
 **The Saboteur** (2009, Pandemic Studios) running natively on a PlayStation Vita. No streaming and no remote play: the PC version of the game itself, on the console.
 
-> **Status: early, in development.** It runs, but slowly. This page only shows the progress. There is no download, and no release is planned right now.
+> **Status: early, in development.** It runs, but slowly. This page shows the progress and what we learn about the game. There is no download, and no release is planned right now.
 
 | Walking through Paris | Driving through Paris |
 |---|---|
@@ -42,6 +42,15 @@ There is no source code of the game, and this project does not use any leaked ma
 
 The current work is all about speed: drawing less, using all of the Vita's processor cores and leaving out work whose result is never seen.
 
+## What we found
+
+- [How the game works inside](docs/findings.md): the two layers of the city, simple models, `ModelInfo.txt`, shadows
+- [Progress and frame rates](docs/progress.md)
+- [Code excerpts](code) from the port
+- [A script](tools/count_simple_models.py) that counts which models have a simple version
+
+Corrections and additions are welcome, as long as they come from the retail game.
+
 ## Questions
 
 **Can I download it?**
@@ -62,4 +71,4 @@ Yes, a lot.
 
 ## Legal
 
-Unofficial fan project, not affiliated with or endorsed by Electronic Arts or Pandemic Studios. The Saboteur and its artwork belong to their owners. This repository contains no game code, no game files and no builds.
+Unofficial fan project, not affiliated with or endorsed by Electronic Arts or Pandemic Studios. The Saboteur and its artwork belong to their owners. This repository contains no game files and no builds. The text and code are under the MIT license, the pictures are not.

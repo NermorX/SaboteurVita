@@ -1,7 +1,14 @@
-# Showcase only: everything stays out unless it is listed here.
+# Everything stays out unless it is listed here: no builds, no game files.
 *
 !.gitignore
 !README.md
+!LICENSE
 !screenshots/
 !screenshots/*.png
 !screenshots/*.gif
+!docs/
+!docs/*.md
+!code/
+!code/*.cpp
+!tools/
+!tools/*.py
