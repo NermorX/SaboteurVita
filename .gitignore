@@ -1,0 +1,7 @@
+# Showcase only: everything stays out unless it is listed here.
+*
+!.gitignore
+!README.md
+!screenshots/
+!screenshots/*.png
+!screenshots/*.gif
