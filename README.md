@@ -8,10 +8,6 @@
 |---|---|
 | ![Inside the Belle de Nuit on a PS Vita](screenshots/belle.gif) | ![Walking through Paris on a PS Vita](screenshots/walking.gif) |
 
-| Driving through Paris (older version, slower) |
-|---|
-| ![Driving through Paris on a PS Vita](screenshots/car.gif) |
-
 | | |
 |---|---|
 | ![Inside the Belle de Nuit](screenshots/belle.png) | ![On the street in Paris](screenshots/street.png) |
