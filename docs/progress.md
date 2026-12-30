@@ -27,11 +27,20 @@ That is 18% less time per frame. The two were not measured in exactly the same s
 
 ## Next
 
-- Updating people who are far away or out of view less often
-- Finding out why the game logic is interrupted: it needs about 50 ms of processor time per frame, but takes up to 145 ms to finish
+**0.1.41, built but not tested on a Vita yet**
+
+- **Game logic first.** It needs about 50 ms of processor time per frame, but took up to 145 ms to finish: every 3 ms another thread had its turn, and everything after it had to wait. Now short jobs go first, then the game logic, then the rest. The port switches this on and off during play and measures both.
+- **The translated game code is compiled with `-O2`** instead of `-O1`.
+
+**After that**
+
+- Measuring the physics of each person
+- Leaving out the collision step now and then for people who are far away
+- Finding the graphics effects that cost the most in Paris
 
 ## Lessons
 
 - **Measure first.** Several "obvious" improvements did nothing. The biggest wins came from work whose result was never used.
 - **A thread that waits should look again by itself.** The game stood still for exactly 10 seconds, 26 times in 20 minutes, because a wake-up was missed.
+- **A stronger compiler setting can break waiting loops.** With `-O2` the compiler read a value once and then waited forever for it to change. A compiler barrier in every loop of the translated code prevents that.
 - **Log what a change does.** One cut did nothing for three versions because it read the size of an object from the wrong place.

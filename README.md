@@ -44,7 +44,7 @@ The current work is all about speed: drawing less, using all of the Vita's proce
 
 ## What we found
 
-- [How the game works inside](docs/findings.md): the two layers of the city, simple models, `ModelInfo.txt`, shadows, how people are updated
+- [How the game works inside](docs/findings.md): the two layers of the city, simple models, `ModelInfo.txt`, shadows, the physics of people
 - [Progress and frame rates](docs/progress.md)
 - [Code excerpts](code) from the port
 - [A script](tools/count_simple_models.py) that counts which models have a simple version
@@ -68,6 +68,7 @@ Yes, a lot.
 - NFSCVita and [UG1VITA](https://github.com/NDRWhun/UG1VITA) (NDRWhun): the recompiler and runtime this port is built on (MIT)
 - [NFSUG2_VITA](https://github.com/danos-x5/NFSUG2_VITA) (danos-x5): on-console shader compiling and the profiler (MIT)
 - austinkregel and the Mercenaries Fan Build project: [research on the retail game's file formats](https://github.com/Mercenaries-Fan-Build/notes-on-reversing-the-saboteur) (MIT)
+- [rr9889](https://github.com/rr9889/Saboteur-Knowledge-Base): knowledge base for the GOG version (MIT). Only names that are in the retail executable are used here.
 
 ## Legal
 

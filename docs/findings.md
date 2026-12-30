@@ -75,13 +75,15 @@ At the low graphics settings the port uses, no shadow maps are drawn, so all of 
 
 ## How people are updated
 
-The names below are the game's own names for its jobs.
+The names below are the game's own. Class names come from the type information inside the retail executable, `DoUpdatePhysics` from a text in it.
 
 - People are collected in batches of up to 30. The jobs `SlowHumans` and `FastHumans` run them (`0x004f8840`), and `HumansAfterWorld` finishes them.
+- **This is their physics:** the class of the job is `WSHumanPhysicsJob`. An earlier version of this page called it moving and animating.
+- `WSHumanPhysics::DoUpdatePhysics` (`0x00586fe0`) updates one person. It takes 16 steps, and nearly all calls into the Havok physics library are in the last one (`0x005890f0`). The game already leaves out most of that step in some states.
 - **All these jobs are tied to one worker thread.** A table at `0x011c4708` gives each kind of job its worker, and people, the camera collision, some physics commands and the synchronisation with the game all get the same one. So people never run beside each other, not even on a fast PC.
 - The code looks partly prepared for more: each person stores which worker is updating them (`0x00582c00`).
-- Moving and animating is mostly private to each person. Falling, jumping and dying are not: they reach into sound, missions and the world.
-- **People can sleep.** Each person has a counter (offset `0xc10`). While it is below zero, most of the update is skipped.
+- The update is mostly private to each person. Falling, jumping and dying are not: they reach into sound, missions and the world.
+- **There is an unused way to put people to sleep.** Each person has a counter (offset `0xc10`). While it is below zero, their update (`0x005074e0`) stops right at the start. Nothing was found in the finished game that switches this on, so it is probably left over from development.
 
 Read in the code, not all of it tested: many calls in this part depend on the kind of person and are only known while the game runs.
 
