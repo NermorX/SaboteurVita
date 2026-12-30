@@ -19,7 +19,7 @@ Paris is a grid of blocks. Two tables in the executable control it, one entry pe
 
 The merged buildings are the meshes named `France_Streamblock_<block>_baked_<n>`, more than 5,000 of them in `France/Mega0.megapack`. So the game ships a complete simple version of its city, and one number decides how close it is used: the `120.0f` at `0x00fc4460`.
 
-Lowering that number should make the game much lighter on weak hardware. Not tested yet: how the change from one layer to the other looks close up.
+The port sets it to 60. It works, without a crash so far. Not checked in detail yet: how the change from one layer to the other looks close up.
 
 ## Simple models (LOD)
 
@@ -71,11 +71,23 @@ Adding a model to the file switches off its limits from the table. A line that o
 
 `0x0063ce70` walks through the scene and finds what is in view. For every object that can cast a shadow it also works out whether that shadow could be seen, including two look-ups of the height of the ground. It does this for objects behind the camera too, and it keeps them in its lists.
 
-At the low graphics settings the port uses, no shadow maps are drawn, so all of that work is for nothing. How much time it saves to leave it out is being measured now.
+At the low graphics settings the port uses, no shadow maps are drawn, so all of that work is for nothing. Without it, with a native version of the walk and with the shorter distance for detailed blocks, finding what is visible went from about 165 to about 45 ms per frame in Paris.
+
+## How people are updated
+
+The names below are the game's own names for its jobs.
+
+- People are collected in batches of up to 30. The jobs `SlowHumans` and `FastHumans` run them (`0x004f8840`), and `HumansAfterWorld` finishes them.
+- **All these jobs are tied to one worker thread.** A table at `0x011c4708` gives each kind of job its worker, and people, the camera collision, some physics commands and the synchronisation with the game all get the same one. So people never run beside each other, not even on a fast PC.
+- The code looks partly prepared for more: each person stores which worker is updating them (`0x00582c00`).
+- Moving and animating is mostly private to each person. Falling, jumping and dying are not: they reach into sound, missions and the world.
+- **People can sleep.** Each person has a counter (offset `0xc10`). While it is below zero, most of the update is skipped.
+
+Read in the code, not all of it tested: many calls in this part depend on the kind of person and are only known while the game runs.
 
 ## How a frame is made
 
 - The game uses a job system. The main thread helps with the jobs too.
 - The renderer is a light pre-pass renderer: surfaces first, then lights, then the scene again with the light applied, then a long chain of effects.
 - In the main menu a frame has about 2,100 draw calls and 370,000 triangles, in Paris up to 4,700 draw calls and 620,000 triangles.
-- On the Vita the processor is the limit in Paris, not the graphics chip: about 320 ms per frame against 100 to 130 ms.
+- On the Vita the processor is the limit, not the graphics chip. In Paris the graphics chip needs 100 to 130 ms per frame, inside the Belle de Nuit 65 to 80 ms. A frame takes 175 to 350 ms.

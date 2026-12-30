@@ -4,13 +4,17 @@
 
 > **Status: early, in development.** It runs, but slowly. This page shows the progress and what we learn about the game. There is no download, and no release is planned right now.
 
-| Walking through Paris | Driving through Paris |
+| Inside the Belle de Nuit (0.1.40) | Walking through Paris (0.1.40) |
 |---|---|
-| ![Walking through Paris on a PS Vita](screenshots/walking.gif) | ![Driving through Paris on a PS Vita](screenshots/car.gif) |
+| ![Inside the Belle de Nuit on a PS Vita](screenshots/belle.gif) | ![Walking through Paris on a PS Vita](screenshots/walking.gif) |
+
+| Driving through Paris (older version, slower) |
+|---|
+| ![Driving through Paris on a PS Vita](screenshots/car.gif) |
 
 | | |
 |---|---|
-| ![Inside the Belle de Nuit](screenshots/belle.png) | ![Stepping out into Paris](screenshots/street.png) |
+| ![Inside the Belle de Nuit](screenshots/belle.png) | ![On the street in Paris](screenshots/street.png) |
 | ![Paris at night](screenshots/paris.png) | ![Driving through Paris](screenshots/driving.png) |
 
 *Everything here was recorded on a real PS Vita, at real speed.*
@@ -27,7 +31,7 @@
 
 ## What does not work well yet
 
-- **Speed:** about 6 fps in the main menu and about 3 fps in Paris
+- **Speed:** 3 to 5 fps in most places, just under 6 fps in a quiet room, and lower at busy crossings
 - Short stops when something appears for the first time
 - Some graphics glitches
 
@@ -44,7 +48,7 @@ The current work is all about speed: drawing less, using all of the Vita's proce
 
 ## What we found
 
-- [How the game works inside](docs/findings.md): the two layers of the city, simple models, `ModelInfo.txt`, shadows
+- [How the game works inside](docs/findings.md): the two layers of the city, simple models, `ModelInfo.txt`, shadows, how people are updated
 - [Progress and frame rates](docs/progress.md)
 - [Code excerpts](code) from the port
 - [A script](tools/count_simple_models.py) that counts which models have a simple version
