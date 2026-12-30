@@ -27,16 +27,21 @@ That is 18% less time per frame. The two were not measured in exactly the same s
 
 ## Next
 
-**0.1.41, built but not tested on a Vita yet**
+**0.1.42, not tested on a Vita yet** (it includes 0.1.41, which was never tested by itself)
 
 - **Game logic first.** It needs about 50 ms of processor time per frame, but took up to 145 ms to finish: every 3 ms another thread had its turn, and everything after it had to wait. Now short jobs go first, then the game logic, then the rest. The port switches this on and off during play and measures both.
 - **The translated game code is compiled with `-O2`** instead of `-O1`.
 
+- **No more stops for new shaders.** Compiling one takes about a second, and the whole game waited: 32 times in the last session. Now they compile in the background, and what needs them appears a moment later.
+- **Cheaper physics for people far away.** The collision step runs every second time beyond 25 m and every third beyond 50 m, with the left out time added. The time per person is measured too.
+- **From the measurements of [OpenSK-Vita](https://github.com/j-w-i/OpenSK-Vita):**
+  - The shortest sleep on a Vita takes about 0.4 ms, so threads that wait for a job are now woken when it is done.
+  - Blending between two sizes of a texture doubles the texture work, so it is off.
+
 **After that**
 
-- Measuring the physics of each person
-- Leaving out the collision step now and then for people who are far away
-- Finding the graphics effects that cost the most in Paris
+- Checking if the 16 MB buffer for triangles overflows on busy streets. OpenSK-Vita saw that at about 600,000 triangles, and Paris reaches 590,000.
+- Finding the graphics effects that cost the most in Paris. A frame has about 90 separate scenes, and starting one costs about 0.5 ms.
 
 ## Lessons
 

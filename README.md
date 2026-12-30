@@ -69,6 +69,7 @@ Yes, a lot.
 - [NFSUG2_VITA](https://github.com/danos-x5/NFSUG2_VITA) (danos-x5): on-console shader compiling and the profiler (MIT)
 - austinkregel and the Mercenaries Fan Build project: [research on the retail game's file formats](https://github.com/Mercenaries-Fan-Build/notes-on-reversing-the-saboteur) (MIT)
 - [rr9889](https://github.com/rr9889/Saboteur-Knowledge-Base): knowledge base for the GOG version (MIT). Only names that are in the retail executable are used here.
+- [OpenSK-Vita](https://github.com/j-w-i/OpenSK-Vita) (j-w-i): careful measurements on a real Vita that several speed changes here are based on (MIT)
 
 ## Legal
 
